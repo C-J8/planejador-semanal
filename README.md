@@ -40,7 +40,7 @@ cria outro banco, preservando o original. Consulte [backup](docs/backup.md).
 
 Configurações, dumps e dados pessoais permanecem fora do Git. O histórico anterior
 à separação foi preservado em arquivos privados de recuperação; os dados pessoais
-de treinos foram retirados do histórico público.
+de treinos foram retirados das branches. Caches e referências antigas de pull requests podem preservar commits anteriores e depender de análise do suporte do GitHub para remoção. Veja as [limitações da limpeza de histórico](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
 Para editar, abra `Planner.code-workspace`. Consulte [arquitetura](docs/arquitetura.md),
 [funcionalidades](docs/funcionalidades.md) e [manutenção](docs/manutencao.md).
