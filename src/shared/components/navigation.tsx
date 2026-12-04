@@ -15,11 +15,7 @@ const resourceLinks = [
   { href: "/status", label: "Status" },
 ];
 
-export function Navigation({
-  showAcademia = false,
-}: {
-  showAcademia?: boolean;
-}) {
+export function Navigation() {
   const pathname = usePathname();
   const renderLink = (link: { href: string; label: string }) => {
     const current =
@@ -40,19 +36,7 @@ export function Navigation({
       <div className="view-switcher" aria-label="Visualização do planejamento">
         {viewLinks.map(renderLink)}
       </div>
-      <div className="resource-navigation">
-        {resourceLinks.map(renderLink)}
-        {showAcademia && (
-          <a
-            href="/academia"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Academia (abre em nova aba)"
-          >
-            Academia
-          </a>
-        )}
-      </div>
+      <div className="resource-navigation">{resourceLinks.map(renderLink)}</div>
     </nav>
   );
 }

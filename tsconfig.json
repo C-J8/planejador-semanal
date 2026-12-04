@@ -30,7 +30,11 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts",
     ".next-daily/types/**/*.ts",
-    ".next-daily/dev/types/**/*.ts"
+    ".next-daily/dev/types/**/*.ts",
+    ".next-gym/types/**/*.ts",
+    ".next-gym/dev/types/**/*.ts",
+    ".next-gym-test/types/**/*.ts",
+    ".next-gym-test/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules", "apps/gym-tracker"]
 }

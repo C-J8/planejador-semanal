@@ -16,6 +16,8 @@
 # next.js
 /.next/
 /.next-daily/
+/.next-gym/
+/.next-gym-test/
 /.planner/
 /backups/
 /out/
@@ -63,3 +65,7 @@ next-env.d.ts
 *.db
 *.dump
 *.zip
+
+# Dados pessoais nunca entram no histórico público.
+**/academia_treinos_whatsapp.csv
+**/acompanhamento_academia.md

@@ -3,11 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "gym:install": "uv --directory apps/gym-tracker sync --locked --all-groups",
-    "gym:test": "uv --directory apps/gym-tracker run pytest",
-    "gym:lint": "uv --directory apps/gym-tracker run ruff check .",
-    "gym:format:check": "uv --directory apps/gym-tracker run ruff format --check .",
-    "gym:test:planner": "uv --directory apps/gym-tracker run python scripts/test-planner-integration.py",
     "planner:open": "node scripts/planner.mjs open",
     "planner:stop": "node scripts/planner.mjs stop",
     "planner:prepare": "node scripts/planner.mjs prepare",
@@ -43,7 +38,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
-    "next": "16.2.12",
+    "next": "^16.4.6",
     "pg": "^8.16.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -58,12 +53,16 @@
     "@types/react-dom": "^19",
     "dotenv": "^17.2.3",
     "eslint": "^9",
-    "eslint-config-next": "16.2.12",
+    "eslint-config-next": "^16.4.6",
     "prettier": "^3.9.6",
     "prisma": "^7.9.1",
     "tailwindcss": "^4",
     "tsx": "^4.20.6",
     "typescript": "^5",
     "vitest": "^4.1.10"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.0",
+    "effect": "3.22.1"
   }
 }

@@ -11,10 +11,13 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     ".next-daily/**",
+    ".next-gym/**",
+    ".next-gym-test/**",
     ".planner/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "local_backups/**",
   ]),
 ]);
 

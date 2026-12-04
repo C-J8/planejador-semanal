@@ -17,8 +17,6 @@ import {
   health,
 } from "./local/common.mjs";
 import { backup, restore } from "./local/database.mjs";
-import { startGym, stopGym, reportGym } from "./local/gym.mjs";
-import { stopServices, startOptionalGym } from "./local/lifecycle.mjs";
 import {
   sourceFingerprint,
   needsPreparation,
@@ -30,7 +28,7 @@ const command = process.argv[2] ?? "open";
 let port;
 const noBrowser = process.argv.includes("--no-browser");
 async function stop() {
-  await stopServices(stopPlanner, stopGym);
+  await stopPlanner();
 }
 async function stopPlanner() {
   const state = await readWorker();
@@ -134,8 +132,6 @@ async function start(mode) {
   for (let attempt = 0; attempt < 60; attempt++) {
     const current = await readWorker();
     if ((await control(current)) && (await health(port))) {
-      // A Gym failure is reported without taking the working Planner offline.
-      if (!(await startOptionalGym(startGym))) process.exitCode = 1;
       await browser();
       return;
     }
@@ -203,7 +199,6 @@ async function main() {
           ? "Planner em execucao."
           : "Planner parado.",
       );
-      await reportGym();
     } else {
       await databaseReady();
       if (command === "backup") await backup();
