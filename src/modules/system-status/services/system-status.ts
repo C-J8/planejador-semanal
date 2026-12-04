@@ -5,7 +5,7 @@ import {
   safeTimestamp,
   type PlannerState,
 } from "../lib/status-values";
-import { getBackupStatus, getGymStatus } from "./local-status";
+import { getBackupStatus } from "./local-status";
 
 export async function getPlannerStatus(): Promise<PlannerState> {
   const result: PlannerState = {
@@ -48,10 +48,9 @@ export async function getPlannerStatus(): Promise<PlannerState> {
 
 export async function getSystemStatus() {
   const root = process.cwd();
-  const [planner, gym, backup] = await Promise.all([
+  const [planner, backup] = await Promise.all([
     getPlannerStatus(),
-    getGymStatus(root),
-    getBackupStatus(root, Boolean(process.env.GYM_TRACKER_PATH?.trim())),
+    getBackupStatus(root),
   ]);
-  return buildStatusSnapshot(planner, gym, backup);
+  return buildStatusSnapshot(planner, backup);
 }

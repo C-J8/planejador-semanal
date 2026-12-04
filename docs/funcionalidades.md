@@ -85,8 +85,6 @@ substitui silenciosamente o histórico existente. As consultas são sequenciais,
 feitas pelo servidor, e falhas preservam a última importação válida. Abrir a
 tela consulta apenas o histórico local.
 
-A academia foi analisada a partir do chat do Gym Tracker; a integração ainda
-depende de uma API de exportação naquele projeto. Veja o
-[contrato proposto](gym-tracker-integration.md).
+A Academia é um projeto independente em [C-J8/gym-tracker](https://github.com/C-J8/gym-tracker).
 
 Fonte: [API pública oficial do Chess.com](https://www.chess.com/news/view/published-data-api).

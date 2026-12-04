@@ -7,13 +7,7 @@ import {
   type StatusSnapshot,
 } from "../lib/status-values";
 
-export function StatusDashboard({
-  initial,
-  showAcademia,
-}: {
-  initial: StatusSnapshot;
-  showAcademia: boolean;
-}) {
+export function StatusDashboard({ initial }: { initial: StatusSnapshot }) {
   const [snapshot, setSnapshot] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -139,20 +133,10 @@ export function StatusDashboard({
         <Link className="button secondary" href="/acompanhamento/xadrez">
           Ver Xadrez
         </Link>
-        {showAcademia && (
-          <a
-            className="button secondary"
-            href="/academia"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Abrir Academia
-          </a>
-        )}
       </div>
       <p className="status-footnote">
-        Esta página é somente leitura. Não atualiza partidas, importa mensagens,
-        aprova pendências ou cria backups. Horários em Brasília.
+        Esta página é somente leitura. Não atualiza partidas nem cria backups.
+        Horários em Brasília.
       </p>
     </section>
   );

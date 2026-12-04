@@ -7,10 +7,5 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Status | Planner" };
 
 export default async function StatusPage() {
-  return (
-    <StatusDashboard
-      initial={await getSystemStatus()}
-      showAcademia={Boolean(process.env.GYM_TRACKER_PATH?.trim())}
-    />
-  );
+  return <StatusDashboard initial={await getSystemStatus()} />;
 }
